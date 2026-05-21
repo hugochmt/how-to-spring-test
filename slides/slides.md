@@ -14,7 +14,6 @@ fonts:
 # **@SpringBootTest : Le test complet**
 
 ```java
-
 @SpringBootTest
 class MyApplicationTests {
   @Autowired
@@ -41,12 +40,11 @@ backgroundSize: contain
 # **Le problème**
 
 ```java
-
 @SpringBootTest
 class UserServiceTest {
   @Autowired
   private UserService userService;
-  
+
   @Test
   void shouldCreateUser() {
     assertThat(userService.createUser());
@@ -54,7 +52,6 @@ class UserServiceTest {
   }
 }
 ```
-
 
 ---
 layout: image-left
@@ -85,18 +82,17 @@ backgroundSize: contain
 
 ##### **Principe** : Charger uniquement la couche à tester
 
-| Annotation        | Charge             | Usage                 |
-|-------------------|--------------------|-----------------------|
-| `@SpringBootTest` | Tout               | Tests d'intégration   |
-| `@WebMvcTest`     | Controllers + Web  | Tests de controllers  |
-| `@DataJpaTest`    | JPA + DB           | Tests de repositories |
+| Annotation        | Charge            | Usage                 |
+|-------------------|-------------------|-----------------------|
+| `@SpringBootTest` | Tout              | Tests d'intégration   |
+| `@WebMvcTest`     | Controllers + Web | Tests de controllers  |
+| `@DataJpaTest`    | JPA + DB          | Tests de repositories |
 
 ---
 
 # **@WebMvcTest : Tester les Controllers**
 
 ```java
-
 @WebMvcTest
 class UserControllerTest {
 
@@ -137,13 +133,31 @@ class UserControllerTest {
 - Base de données
 
 Possibilité de préciser la liste des controllers à instancier : `@WebMvcTest(UserController.class)`
+---
+
+# **@WebMvcTest : Tester les Controllers**
+
+### Tester les `@PreAuthorize` avec `@WithMockUser`
+
+```java
+@WebMvcTest
+class UserControllerTest {
+
+  @Test
+  @WithMockUser(roles = "ADMIN")
+  void shouldGetUser() {
+    //...
+  }
+}
+```
+
+### Depuis Spring 6.2 , on utilise plutôt `MockMvcTester` plutôt que `MockMvc`
 
 ---
 
 # **@DataJpaTest : Tester les Repositories**
 
 ```java
-
 @DataJpaTest
 class UserRepositoryTest {
 
@@ -254,7 +268,7 @@ class UserServiceIntegrationTest {
 ```java
 @SpringJunitConfig(classes = {
         UserService.class,
-        UserRepository.class
+        OrderService.class
 })
 class UserServiceIntegrationTest {
 
